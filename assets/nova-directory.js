@@ -3,6 +3,7 @@
   const categories = ['AI & Computing', 'Creative Tools', 'Gaming', 'Community & Engagement', 'Help & Support'];
   const products = [
     {name:'Atlas', category:categories[0], description:'Your AI assistant, built to help you get things done.', icon:'assets/brand/atlas.svg', url:'https://atlas-website.shadylabs.workers.dev/', status:'available'},
+    {name:'Vexa', category:categories[0], description:'A fast, private web browser. Your browsing stays on your device, with Vexa Search in beta.', icon:'assets/brand/vexa.svg', url:'https://vexa.shadylabs.workers.dev/', status:'available'},
     {name:'NovaOS', category:categories[0], description:'A fresh way to experience your desktop. Your space, your workflow.', glyph:'◈', status:'soon'},
     {name:'NovaCut', category:categories[1], description:'Your vision, your timeline. Create and edit without the clutter.', icon:'assets/brand/novacut.svg', url:'https://nova-cut-site.shadylabs.workers.dev/', status:'available'},
     {name:'Replay.GG', category:categories[1], description:'Every great moment deserves a replay. Capture your best plays.', icon:'assets/brand/replay-gg.svg', url:'https://replay-gg-site.shadylabs.workers.dev/', status:'available'},
