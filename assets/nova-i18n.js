@@ -347,11 +347,30 @@
 
   /* ── loading + switching ───────────────────────────────────────────────────────────────── */
 
+  /* A page opened straight from disk (file://) cannot fetch() its catalogs; browsers refuse. A
+     <script> is allowed, so a site that ships <lang>.js beside <lang>.json (see tools/build.mjs,
+     "scriptCatalogs") can still translate. The script registers itself on window.__novaI18n. */
+  function loadScript(code, suffix) {
+    return new Promise(function (resolve, reject) {
+      var have = global.__novaI18n && global.__novaI18n[code];
+      if (have) return resolve(have);
+      var s = doc.createElement('script');
+      s.src = BASE + code + '.js' + suffix;
+      s.onload = function () { var c = global.__novaI18n && global.__novaI18n[code]; c ? resolve(c) : reject(new Error('empty script catalog')); };
+      s.onerror = function () { reject(new Error('script not found')); };
+      doc.head.appendChild(s);
+    });
+  }
+
   function load(code) {
     if (code === DEFAULT || catalogs[code]) return Promise.resolve();
-    var url = BASE + code + '.json' + (VERSION ? '?v=' + encodeURIComponent(VERSION) : '');
-    return global.fetch(url, { credentials: 'same-origin' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    var suffix = VERSION ? '?v=' + encodeURIComponent(VERSION) : '';
+    var url = BASE + code + '.json' + suffix;
+    var request = global.location && global.location.protocol === 'file:'
+      ? loadScript(code, suffix)
+      : global.fetch(url, { credentials: 'same-origin' })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return request
       .then(function (j) { catalogs[code] = j && j.strings ? j.strings : {}; })
       .catch(function (e) {
         catalogs[code] = {};
